@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# deployment
+portfolio-deploy.zip
+
+# sensitive data
+data/resetTokens.json

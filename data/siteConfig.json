@@ -1,0 +1,87 @@
+{
+  "projects": [
+    {
+      "id": "2",
+      "year": "2023",
+      "title": "Personal Portfolio v1",
+      "link": "https://example.com",
+      "description": "An earlier iteration of my portfolio site focused on minimalist design and high-performance animations using GSAP.",
+      "tech": [
+        "Next.js",
+        "GSAP",
+        "Tailwind"
+      ],
+      "image": "/download2.png"
+    },
+    {
+      "id": "57f5fd93-cc08-4d94-993c-f3d2e2e875bf",
+      "year": "2026",
+      "title": "TAS",
+      "link": "https://www.workable.com/",
+      "description": "I  have built a talent aqusiotn sytem   for Drogapharma  that was so good ",
+      "tech": [],
+      "image": "/projects/www_workable_com_1772624443077.jpg"
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-3",
+      "date": "2021 — 2022",
+      "title": "Web Developer",
+      "company": "Tech Solutions",
+      "description": "Built and maintained responsive websites for diverse clients. Collaborated closely with designers to translate Figma mockups into pixel-perfect, interactive code using modern CSS techniques.",
+      "tech": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Sass"
+      ],
+      "link": "https://drogaconsulting.com/"
+    },
+    {
+      "id": "exp-4",
+      "date": "2019 — 2021",
+      "title": "Junior Web Developer",
+      "company": "Startup Hub",
+      "description": "Contributed to the development of a real-time dashboard for data visualization. Optimized legacy code which resulted in a 30% reduction in initial page load time.",
+      "tech": [
+        "HTML & CSS",
+        "JavaScript",
+        "PHP",
+        "MySQL"
+      ]
+    },
+    {
+      "id": "a2988436-c8f9-44fb-a03c-a72cafefdb1c",
+      "date": "2024",
+      "title": "Junior Fronte end developer ",
+      "company": "Drogaconsulting",
+      "description": "i have built a Pro  level ",
+      "tech": []
+    }
+  ],
+  "socialLinks": [
+    {
+      "name": "GitHub",
+      "href": "https://github.com/Atinikut-Kasahun",
+      "icon": "github"
+    },
+    {
+      "name": "LinkedIn",
+      "href": "https://www.linkedin.com/in/atinkut-kasahun-960b66334",
+      "icon": "linkedin"
+    },
+    {
+      "name": "Telegram",
+      "href": "https://t.me/te3212",
+      "icon": "telegram"
+    }
+  ],
+  "resumePath": "/resume.pdf",
+  "footerText": "ACrafting impactful digital experiences with precision and purpose. © 2026 Atinkut Kasahun.",
+  "about": "Back in 2019, I decided to try my hand at creating a simple website for a local business—that spark of curiosity quickly turned into a deep-seated passion for web engineering. Fast-forward to today, and I've had the privilege of building software for a startup hub, a creative agency, and a variety of global freelance clients.\n\nMy primary focus these days is building accessible, high-performance digital products that bridge the gap between design and engineering. I thrive at the intersection of polished aesthetics and robust backend logic, ensuring that every line of code I write adds value to the end-user experience.\n\nWhen I'm not at my computer, I'm usually exploring the latest in creative technology, contributing to open-source projects, or perfecting my craft in UI/UX design. I believe that the best digital experiences are not just functional, but human-centric and inclusive of everyone.",
+  "name": "Atinkut Kasahun",
+  "title": "Fullstack Developer",
+  "tagline": "I build accessible, pixel-perfect digital experiences for the web."
+}

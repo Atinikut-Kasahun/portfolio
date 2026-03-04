@@ -1,45 +1,56 @@
-import { Github, Linkedin, Send } from 'lucide-react';
+import { Github, Linkedin, Send, Globe } from 'lucide-react';
+
+interface SocialLink {
+    name: string;
+    href: string;
+    icon: string;
+}
 
 interface HeaderProps {
     activeSection: string;
+    socialLinks?: SocialLink[];
+    name: string;
+    title: string;
+    tagline: string;
 }
 
-export default function Header({ activeSection }: HeaderProps) {
+const ICON_MAP: Record<string, React.ReactNode> = {
+    github: <Github size={24} />,
+    linkedin: <Linkedin size={24} />,
+    telegram: <Send size={24} />,
+    globe: <Globe size={24} />,
+};
+
+const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
+    { name: 'GitHub', href: 'https://github.com/Atinikut-Kasahun', icon: 'github' },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/atinkut-kasahun-960b66334', icon: 'linkedin' },
+    { name: 'Telegram', href: 'https://t.me/te3212', icon: 'telegram' },
+];
+
+export default function Header({ 
+    activeSection, 
+    socialLinks = DEFAULT_SOCIAL_LINKS,
+    name,
+    title,
+    tagline
+}: HeaderProps) {
     const navItems = [
         { label: 'About', href: '#about' },
         { label: 'Experience', href: '#experience' },
         { label: 'Projects', href: '#projects' },
     ];
 
-    const socialLinks = [
-        {
-            name: 'GitHub',
-            href: 'https://github.com/Atinikut-Kasahun',
-            icon: <Github size={24} />
-        },
-        {
-            name: 'LinkedIn',
-            href: 'https://www.linkedin.com/in/atinkut-kasahun-960b66334',
-            icon: <Linkedin size={24} />
-        },
-        {
-            name: 'Telegram',
-            href: 'https://t.me/te3212',
-            icon: <Send size={24} />
-        },
-    ];
-
     return (
         <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
             <div>
                 <h1 className="text-4xl font-bold tracking-tight text-slate-200 sm:text-5xl">
-                    Atinikut Kasahun
+                    {name}
                 </h1>
                 <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-200 sm:text-xl">
-                    Fullstack Developer
+                    {title}
                 </h2>
                 <p className="mt-4 max-w-xs leading-normal text-slate-400">
-                    I build accessible, pixel-perfect digital experiences for the web.
+                    {tagline}
                 </p>
 
                 <nav className="nav hidden lg:block" aria-label="In-page jump links">
@@ -73,7 +84,7 @@ export default function Header({ activeSection }: HeaderProps) {
                             className="hover:text-slate-200 transition-colors"
                             aria-label={link.name}
                         >
-                            {link.icon}
+                            {ICON_MAP[link.icon] || <Globe size={24} />}
                         </a>
                     </li>
                 ))}
