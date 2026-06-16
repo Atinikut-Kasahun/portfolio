@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { readConfig, writeConfig } from '@/lib/data';
 
@@ -12,6 +13,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
     config.experience[idx] = { ...config.experience[idx], ...body };
     writeConfig(config);
+    revalidatePath('/');
     return NextResponse.json(config.experience[idx]);
   } catch {
     return NextResponse.json({ error: 'Failed to update experience' }, { status: 500 });
@@ -25,6 +27,7 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
 
     config.experience = config.experience.filter((e) => e.id !== id);
     writeConfig(config);
+    revalidatePath('/');
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ error: 'Failed to delete experience' }, { status: 500 });

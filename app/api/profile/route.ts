@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { readConfig, writeConfig } from '@/lib/data';
 
@@ -26,6 +27,7 @@ export async function PUT(request: Request) {
     config.tagline = tagline;
     
     writeConfig(config);
+    revalidatePath('/');
     return NextResponse.json({ name: config.name, title: config.title, tagline: config.tagline });
   } catch {
     return NextResponse.json({ error: 'Failed to update profile' }, { status: 500 });

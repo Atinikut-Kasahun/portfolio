@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { Plus, Pencil, Trash2, X, Check, Camera, Loader2 } from "lucide-react";
 import ConfirmModal from "@/components/ConfirmModal";
+import { apiFetch } from "@/lib/api";
 
 interface Project {
   id: string;
@@ -40,7 +41,7 @@ export default function AdminProjectsPage() {
   }, []);
 
   async function fetchProjects() {
-    const res = await fetch("/api/projects");
+    const res = await apiFetch("/projects");
     const data = await res.json();
     setProjects(data);
     setLoading(false);
@@ -91,9 +92,8 @@ export default function AdminProjectsPage() {
     }
     setFetchingImage(true);
     try {
-      const res = await fetch("/api/screenshot", {
+      const res = await apiFetch("/screenshot", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: form.link }),
       });
       const data = await res.json();
@@ -119,15 +119,13 @@ export default function AdminProjectsPage() {
     try {
       let res;
       if (editingId) {
-        res = await fetch(`/api/projects/${editingId}`, {
+        res = await apiFetch(`/projects/${editingId}`, {
           method: "PUT",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),
         });
       } else {
-        res = await fetch("/api/projects", {
+        res = await apiFetch("/projects", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),
         });
       }
@@ -152,7 +150,7 @@ export default function AdminProjectsPage() {
 
   async function confirmedDelete() {
     if (!projectToDelete) return;
-    const res = await fetch(`/api/projects/${projectToDelete}`, { method: "DELETE" });
+    const res = await apiFetch(`/projects/${projectToDelete}`, { method: "DELETE" });
     if (res.ok) {
       showToast("Project deleted.");
       fetchProjects();

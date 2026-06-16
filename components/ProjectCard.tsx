@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 
 interface ProjectProps {
@@ -15,11 +16,14 @@ export default function ProjectCard({ title, description, tech, image, link }: P
             <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg"></div>
 
             {/* Thumbnail Image - Added aspect ratio control */}
-            <div className="z-10 sm:col-span-2 mt-1 border-2 border-slate-200/10 rounded transition group-hover:border-slate-200/30">
-                <img
+            <div className="relative z-10 sm:col-span-2 mt-1 border-2 border-slate-200/10 rounded transition group-hover:border-slate-200/30 overflow-hidden aspect-video">
+                <Image
                     src={image}
                     alt={title}
-                    className="rounded aspect-video object-cover w-full h-full"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    unoptimized={image.startsWith('http')}
                 />
             </div>
 

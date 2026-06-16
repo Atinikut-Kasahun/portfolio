@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { FolderKanban, FileText, Link2, ArrowRight, User, Save, Loader2, Check, X } from "lucide-react";
 import Link from "next/link";
 import { SiteConfig } from "@/lib/data";
+import { apiFetch } from "@/lib/api";
 
 interface DashboardProps {
   config: SiteConfig;
@@ -56,9 +57,8 @@ export default function ClientDashboard({ config }: DashboardProps) {
   async function handleSaveAbout() {
     setSavingAbout(true);
     try {
-      const res = await fetch("/api/about", {
+      const res = await apiFetch("/about", {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ about }),
       });
       if (res.ok) {
@@ -76,9 +76,8 @@ export default function ClientDashboard({ config }: DashboardProps) {
   async function handleSaveProfile() {
     setSavingProfile(true);
     try {
-      const res = await fetch("/api/profile", {
+      const res = await apiFetch("/profile", {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(profile),
       });
       if (res.ok) {
@@ -96,9 +95,8 @@ export default function ClientDashboard({ config }: DashboardProps) {
   async function handleSaveFooter() {
     setSavingFooter(true);
     try {
-      const res = await fetch("/api/footer", {
+      const res = await apiFetch("/footer", {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ footerText }),
       });
       if (res.ok) {

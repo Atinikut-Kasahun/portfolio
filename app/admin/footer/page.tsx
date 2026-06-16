@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { Github, Linkedin, Send, Globe, Save, Check, X, Plus, Trash2 } from "lucide-react";
 import ConfirmModal from "@/components/ConfirmModal";
+import { apiFetch } from "@/lib/api";
 
 interface SocialLink {
   name: string;
@@ -28,7 +29,7 @@ export default function AdminFooterPage() {
   const [linkToDelete, setLinkToDelete] = useState<number | null>(null);
 
   useEffect(() => {
-    fetch("/api/footer")
+    apiFetch("/footer")
       .then((r) => r.json())
       .then((data) => {
         setSocialLinks(data.socialLinks || []);
@@ -68,9 +69,8 @@ export default function AdminFooterPage() {
   async function handleSave() {
     setSaving(true);
     try {
-      const res = await fetch("/api/footer", {
+      const res = await apiFetch("/footer", {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ socialLinks, footerText }),
       });
       if (res.ok) {

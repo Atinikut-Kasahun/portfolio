@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
 import { Upload, FileText, Check, X, ExternalLink } from "lucide-react";
+import { apiFetch } from "@/lib/api";
 
 export default function AdminResumePage() {
   const [isDragging, setIsDragging] = useState(false);
@@ -22,7 +23,7 @@ export default function AdminResumePage() {
     try {
       const formData = new FormData();
       formData.append("resume", file);
-      const res = await fetch("/api/resume", {
+      const res = await apiFetch("/resume", {
         method: "POST",
         body: formData,
       });

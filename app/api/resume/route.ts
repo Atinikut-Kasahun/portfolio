@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { writeFile } from 'fs/promises';
 import path from 'path';
@@ -25,6 +26,7 @@ export async function POST(request: Request) {
     const config = readConfig();
     config.resumePath = '/resume.pdf';
     writeConfig(config);
+    revalidatePath('/');
 
     return NextResponse.json({ success: true, path: '/resume.pdf' });
   } catch (err) {

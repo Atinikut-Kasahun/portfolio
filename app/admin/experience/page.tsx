@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { Plus, Pencil, Trash2, X, Check } from "lucide-react";
 import ConfirmModal from "@/components/ConfirmModal";
+import { apiFetch } from "@/lib/api";
 
 interface Experience {
   id: string;
@@ -39,7 +40,7 @@ export default function AdminExperiencePage() {
   }, []);
 
   async function fetchExperiences() {
-    const res = await fetch("/api/experience");
+    const res = await apiFetch("/experience");
     const data = await res.json();
     setExperiences(data);
     setLoading(false);
@@ -92,15 +93,13 @@ export default function AdminExperiencePage() {
     try {
       let res;
       if (editingId) {
-        res = await fetch(`/api/experience/${editingId}`, {
+        res = await apiFetch(`/experience/${editingId}`, {
           method: "PUT",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),
         });
       } else {
-        res = await fetch("/api/experience", {
+        res = await apiFetch("/experience", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),
         });
       }
@@ -125,7 +124,7 @@ export default function AdminExperiencePage() {
 
   async function confirmedDelete() {
     if (!experienceToDelete) return;
-    const res = await fetch(`/api/experience/${experienceToDelete}`, { method: "DELETE" });
+    const res = await apiFetch(`/experience/${experienceToDelete}`, { method: "DELETE" });
     if (res.ok) {
       showToast("Experience deleted.");
       fetchExperiences();

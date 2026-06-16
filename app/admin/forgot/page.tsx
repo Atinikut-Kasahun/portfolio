@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Mail, ArrowLeft, CheckCircle } from "lucide-react";
 import Link from "next/link";
+import { apiFetch } from "@/lib/api";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -14,9 +15,8 @@ export default function ForgotPasswordPage() {
     setLoading(true);
     setError("");
     try {
-      await fetch("/api/auth/forgot", {
+      await apiFetch("/auth/forgot", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
       // Always show success to prevent email enumeration

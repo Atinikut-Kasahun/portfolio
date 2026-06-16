@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { readConfig, writeConfig } from '@/lib/data';
 
@@ -15,5 +16,6 @@ export async function PUT(request: Request) {
   if (body.socialLinks) config.socialLinks = body.socialLinks;
   if (body.footerText !== undefined) config.footerText = body.footerText;
   writeConfig(config);
+    revalidatePath('/');
   return NextResponse.json({ success: true });
 }

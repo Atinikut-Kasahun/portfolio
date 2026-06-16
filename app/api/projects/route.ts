@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { readConfig, writeConfig, Project } from '@/lib/data';
 import { v4 as uuidv4 } from 'uuid';
@@ -25,5 +26,6 @@ export async function POST(request: Request) {
 
   config.projects.push(newProject);
   writeConfig(config);
+    revalidatePath('/');
   return NextResponse.json(newProject, { status: 201 });
 }

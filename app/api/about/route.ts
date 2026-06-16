@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { readConfig, writeConfig } from '@/lib/data';
 
@@ -17,6 +18,7 @@ export async function PUT(request: Request) {
     const config = readConfig();
     config.about = about;
     writeConfig(config);
+    revalidatePath('/');
     return NextResponse.json({ about: config.about });
   } catch {
     return NextResponse.json({ error: 'Failed to update about' }, { status: 500 });

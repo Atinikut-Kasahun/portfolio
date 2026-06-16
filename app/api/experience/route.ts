@@ -1,36 +1,37 @@
 import { NextResponse } from 'next/server';
-import { readConfig, writeConfig, Experience } from '@/lib/data';
-import { v4 as uuidv4 } from 'uuid';
-
-export const dynamic = 'force-dynamic';
-
-export async function GET() {
-  const config = readConfig();
-  return NextResponse.json(config.experience || []);
-}
+import { revalidatePath } from 'next/cache';
+import fs from 'fs';
+import path from 'path';
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const config = readConfig();
-
-    const newExperience: Experience = {
-      id: uuidv4(),
-      date: body.date || '',
-      title: body.title || '',
-      company: body.company || '',
-      description: body.description || '',
-      tech: body.tech || [],
-    };
-
-    if (!config.experience) {
-      config.experience = [];
+    const { url } = await request.json();
+    if (!url) {
+      return NextResponse.json({ error: 'URL is required' }, { status: 400 });
     }
-
-    config.experience.push(newExperience);
-    writeConfig(config);
-    return NextResponse.json(newExperience, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: 'Failed to create experience' }, { status: 500 });
+    const thumUrl = `https://image.thum.io/get/width/1200/crop/800/noanimate/${url}`;
+    const res = await fetch(thumUrl, { cache: 'no-store' });
+    if (!res.ok) {
+      return NextResponse.json({ error: 'Could not fetch screenshot from Thum.io' }, { status: res.status });
+    }
+    const arrayBuffer = await res.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    let domain = 'project';
+    try {
+      domain = new URL(url).hostname.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+    } catch { }
+    const filename = `${domain}_${Date.now()}.png`;
+    const projectsDir = path.join(process.cwd(), 'public', 'projects');
+    if (!fs.existsSync(projectsDir)) {
+      fs.mkdirSync(projectsDir, { recursive: true });
+    }
+    const filepath = path.join(projectsDir, filename);
+    fs.writeFileSync(filepath, buffer);
+    const publicPath = `/projects/${filename}`;
+    revalidatePath('/');
+    return NextResponse.json({ screenshotUrl: publicPath });
+  } catch (error) {
+    console.error('Screenshot error:', error);
+    return NextResponse.json({ error: 'Internal server error while generating screenshot' }, { status: 500 });
   }
 }

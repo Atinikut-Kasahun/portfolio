@@ -78,9 +78,13 @@ export default function HomeClient({ about, name, title, tagline, experience, pr
             <section id="about" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
               <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only mb-4">About</h2>
               <div className="space-y-4 text-slate-400">
-                {about.split('\n\n').map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
+                {about.split('\n\n').map((paragraph, idx) => {
+                  const formattedText = paragraph.replace(
+                    /\*\*(.*?)\*\*/g,
+                    '<span class="font-medium text-slate-200">$1</span>'
+                  );
+                  return <p key={idx} dangerouslySetInnerHTML={{ __html: formattedText }}></p>;
+                })}
               </div>
             </section>
 
