@@ -34,6 +34,7 @@ export interface SiteConfig {
   experience: Experience[];
   socialLinks: SocialLink[];
   resumePath: string;
+  resumeOriginalName?: string;
   footerText: string;
   about: string;
   name: string;

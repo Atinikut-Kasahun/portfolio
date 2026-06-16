@@ -100,26 +100,28 @@ export default function AdminFooterPage() {
       />
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium shadow-xl ${
+        <div className={`fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-[9999] flex items-center gap-3 px-4 py-3 sm:px-6 sm:py-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold shadow-2xl backdrop-blur-md transition-all duration-500 ease-out w-[calc(100%-2rem)] sm:w-auto max-w-sm sm:max-w-none ${
           toast.type === "success"
-            ? "bg-teal-500/10 border border-teal-500/30 text-teal-400"
-            : "bg-red-500/10 border border-red-500/30 text-red-400"
+            ? "bg-[#0d1530]/90 border border-teal-500/40 text-teal-300"
+            : "bg-[#0d1530]/90 border border-red-500/40 text-red-300"
         }`}>
-          {toast.type === "success" ? <Check size={16} /> : <X size={16} />}
-          {toast.msg}
+          <div className={`shrink-0 p-1.5 rounded-full ${toast.type === "success" ? "bg-teal-500/20" : "bg-red-500/20"}`}>
+            {toast.type === "success" ? <Check size={16} className="text-teal-400 sm:w-[18px] sm:h-[18px]" /> : <X size={16} className="text-red-400 sm:w-[18px] sm:h-[18px]" />}
+          </div>
+          <span className="truncate">{toast.msg}</span>
         </div>
       )}
 
-      <div className="mb-8 flex items-start justify-between">
+      <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-teal-400 mb-1">Content</p>
-          <h2 className="text-3xl font-bold text-slate-100">Footer & Social Links</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-100">Footer & Social Links</h2>
           <p className="mt-1 text-slate-500 text-sm">Manage your social media links and footer text.</p>
         </div>
         <button
           onClick={handleSave}
           disabled={saving}
-          className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 disabled:opacity-50 text-slate-900 font-semibold px-4 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-teal-500/20"
+          className="flex items-center justify-center w-full sm:w-auto gap-2 bg-teal-500 hover:bg-teal-400 disabled:opacity-50 text-slate-900 font-semibold px-4 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-teal-500/20"
         >
           <Save size={16} />
           {saving ? "Saving..." : "Save Changes"}
@@ -139,14 +141,14 @@ export default function AdminFooterPage() {
           </button>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-4 sm:space-y-3">
           {socialLinks.map((link, i) => (
-            <div key={i} className="flex items-center gap-3">
+            <div key={i} className="flex flex-col sm:flex-row items-start sm:items-center gap-3 p-4 sm:p-0 bg-slate-800/30 sm:bg-transparent rounded-xl sm:rounded-none border border-slate-700/50 sm:border-none">
               {/* Icon picker */}
               <select
                 value={link.icon}
                 onChange={(e) => updateLink(i, "icon", e.target.value)}
-                className="w-32 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-300 text-sm focus:outline-none focus:border-teal-500 transition-colors"
+                className="w-full sm:w-32 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-300 text-sm focus:outline-none focus:border-teal-500 transition-colors"
               >
                 {ICON_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>{opt}</option>
@@ -157,25 +159,26 @@ export default function AdminFooterPage() {
                 value={link.name}
                 onChange={(e) => updateLink(i, "name", e.target.value)}
                 placeholder="Name (e.g. GitHub)"
-                className="w-36 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-200 text-sm placeholder-slate-600 focus:outline-none focus:border-teal-500 transition-colors"
+                className="w-full sm:w-36 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-200 text-sm placeholder-slate-600 focus:outline-none focus:border-teal-500 transition-colors"
               />
               {/* URL */}
               <input
                 value={link.href}
                 onChange={(e) => updateLink(i, "href", e.target.value)}
                 placeholder="https://..."
-                className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-200 text-sm placeholder-slate-600 focus:outline-none focus:border-teal-500 transition-colors"
+                className="w-full sm:flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-200 text-sm placeholder-slate-600 focus:outline-none focus:border-teal-500 transition-colors"
               />
               {/* Preview */}
-              <div className="w-8 h-8 flex items-center justify-center text-slate-400">
+              <div className="hidden sm:flex w-8 h-8 items-center justify-center text-slate-400">
                 {ICON_MAP[link.icon] || <Globe size={16} />}
               </div>
               {/* Delete */}
               <button
                 onClick={() => removeLink(i)}
-                className="p-2 text-slate-600 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
+                className="flex items-center justify-center w-full sm:w-auto p-2.5 sm:p-2 text-red-400 sm:text-slate-600 bg-red-500/10 sm:bg-transparent hover:text-red-300 sm:hover:text-red-400 hover:bg-red-500/20 sm:hover:bg-red-500/10 rounded-lg transition-all"
               >
                 <Trash2 size={15} />
+                <span className="ml-2 sm:hidden text-sm font-medium">Remove</span>
               </button>
             </div>
           ))}

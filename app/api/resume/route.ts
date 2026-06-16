@@ -25,10 +25,11 @@ export async function POST(request: Request) {
     // Update config path
     const config = readConfig();
     config.resumePath = '/resume.pdf';
+    config.resumeOriginalName = file.name;
     writeConfig(config);
     revalidatePath('/');
 
-    return NextResponse.json({ success: true, path: '/resume.pdf' });
+    return NextResponse.json({ success: true, path: '/resume.pdf', name: file.name });
   } catch (err) {
     console.error('Resume upload failed:', err);
     return NextResponse.json({ error: 'Upload failed' }, { status: 500 });

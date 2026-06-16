@@ -1,6 +1,9 @@
 import { readConfig } from "@/lib/data";
 import ClientDashboard from "./ClientDashboard";
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default function AdminDashboard() {
   const config = readConfig();
 

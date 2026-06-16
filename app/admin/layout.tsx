@@ -114,7 +114,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </aside>
 
       {/* Main content */}
-      <main className="w-full md:ml-64 flex-1 p-4 pt-24 md:p-10 min-h-screen">
+      <main className="w-full md:w-[calc(100%-16rem)] md:ml-64 flex-1 p-4 pt-24 md:p-10 min-h-screen overflow-x-hidden">
         {children}
       </main>
     </div>

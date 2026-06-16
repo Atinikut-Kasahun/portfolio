@@ -1,51 +1,20 @@
 {
   "projects": [
     {
-      "id": "2",
-      "year": "2023",
-      "title": "Personal Portfolio v1",
-      "link": "https://example.com",
-      "description": "An earlier iteration of my portfolio site focused on minimalist design and high-performance animations using GSAP.",
-      "tech": [
-        "Next.js",
-        "GSAP",
-        "Tailwind"
-      ],
-      "image": "/download2.png"
-    },
-    {
-      "id": "57f5fd93-cc08-4d94-993c-f3d2e2e875bf",
+      "id": "b0c0728e-fbef-46c8-8e04-7e93d6664b57",
       "year": "2026",
-      "title": "TAS",
-      "link": "https://magicui.design/",
-      "description": "I  have built a talent aqusiotn sytem   for Drogapharma  that was so good ",
+      "title": "Inventory managment",
+      "link": "https://www.anaplan.com/",
+      "description": "to  manage and  monitor   any items   on   the store ",
       "tech": [],
-      "image": "/projects/magicui_design_1780223338895.png"
-    },
-    {
-      "id": "328fdbac-2e18-4dcb-9270-889685f4ba11",
-      "year": "2026",
-      "title": "EXpense Taraakcer",
-      "link": "https://www.revouninstaller.com/revo-uninstaller-free-download/",
-      "description": "Full stack development is the art of building an entire application from top to bottom. In 2026, being a \"full stack\" developer means you can handle everything from the buttons a user clicks to the server logic and the database where their data is stored.",
-      "tech": [],
-      "image": "/projects/www_revouninstaller_com_1772644194320.jpg"
-    },
-    {
-      "id": "72019f6c-070f-4e6c-9015-bc0c3e06eab1",
-      "year": "2026",
-      "title": "LMS ",
-      "link": "https://dms.drogapharma.com/",
-      "description": "to  help  the HR  more stable  and dynaic  right ",
-      "tech": [],
-      "image": "/projects/dms_drogapharma_com_1780162070906.jpg"
+      "image": "/projects/www_anaplan_com_1781588085176.png"
     }
   ],
   "experience": [
     {
       "id": "exp-3",
       "date": "2021 — 2022",
-      "title": "Web Developer",
+      "title": "Fullstack Web Developer",
       "company": "Tech Solutions",
       "description": "Built and maintained responsive websites for diverse clients. Collaborated closely with designers to translate Figma mockups into pixel-perfect, interactive code using modern CSS techniques.",
       "tech": [
@@ -92,9 +61,10 @@
     }
   ],
   "resumePath": "/resume.pdf",
-  "footerText": "ACrafting impactful digital experiences with precision and purpose. © 2026 Atinkut Kasahun.",
-  "about": "**Back in 2019**, I decided to try my hand at creating a simple website for a local business—that spark of curiosity quickly turned into a deep-seated passion for **web engineering**. Fast-forward to today, and I've had the privilege of building software for a startup hub, a creative agency, and a variety of global freelance clients.\n\nMy primary focus these days is building  accessible, high-performance digital products that bridge the gap between **design **and engineering. I thrive at the intersection of  polished aesthetics** and  robust backend logic , ensuring that every line of code I write adds value to the end-user experience.\n\nWhen I'm not at my computer, I'm usually exploring the latest in creative technology, contributing to open-source projects, or perfecting my craft in UI/UX design. I believe that the best digital experiences are not just functional, but  human-centric and inclusive of everyone.",
+  "footerText": "Crafting impactful digital experiences with precision and purpose. © 2026 Atinkut Kasahun.",
+  "about": "**Back in 2019**, I decided to try my hand at creating a simple website for a local business—that spark of curiosity quickly turned into a deep-seated passion for **web engineering**. Fast-forward to today, and I've had the privilege of building software for a startup hub, a creative agency, and a variety of global freelance clients.\n\nMy primary focus these days is building  accessible, high-performance digital products that bridge the gap between **design **and engineering. I thrive at the intersection of  polished aesthetics and  robust backend logic , ensuring that every line of code I write adds value to the end-user experience.\n\nWhen I'm not at my computer, I'm usually exploring the latest in creative technology, contributing to open-source projects, or perfecting my craft in UI/UX design. I believe that the best digital experiences are not just functional, but  human-centric and inclusive of everyone.",
   "name": "Atinkut Kasahun",
   "title": "Fullstack Developer",
-  "tagline": "I build accessible, pixel-perfect digital experiences for the web."
+  "tagline": "I build accessible, pixel-perfect digital experiences for the web.",
+  "resumeOriginalName": "CAR RENTAL DATABASE MANAGEMENT SYS.pdf"
 }

@@ -2,6 +2,17 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import fs from 'fs';
 import path from 'path';
+import { readConfig } from '@/lib/data';
+
+export async function GET() {
+  try {
+    const config = readConfig();
+    return NextResponse.json(config.experience);
+  } catch (error) {
+    console.error('Error fetching experience:', error);
+    return NextResponse.json({ error: 'Failed to fetch experience' }, { status: 500 });
+  }
+}
 
 export async function POST(request: Request) {
   try {

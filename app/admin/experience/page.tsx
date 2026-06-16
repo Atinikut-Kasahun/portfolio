@@ -147,25 +147,27 @@ export default function AdminExperiencePage() {
       />
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium shadow-xl transition-all ${
+        <div className={`fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-[9999] flex items-center gap-3 px-4 py-3 sm:px-6 sm:py-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold shadow-2xl backdrop-blur-md transition-all duration-500 ease-out w-[calc(100%-2rem)] sm:w-auto max-w-sm sm:max-w-none ${
           toast.type === "success"
-            ? "bg-teal-500/10 border border-teal-500/30 text-teal-400"
-            : "bg-red-500/10 border border-red-500/30 text-red-400"
+            ? "bg-[#0d1530]/90 border border-teal-500/40 text-teal-300"
+            : "bg-[#0d1530]/90 border border-red-500/40 text-red-300"
         }`}>
-          {toast.type === "success" ? <Check size={16} /> : <X size={16} />}
-          {toast.msg}
+          <div className={`shrink-0 p-1.5 rounded-full ${toast.type === "success" ? "bg-teal-500/20" : "bg-red-500/20"}`}>
+            {toast.type === "success" ? <Check size={16} className="text-teal-400 sm:w-[18px] sm:h-[18px]" /> : <X size={16} className="text-red-400 sm:w-[18px] sm:h-[18px]" />}
+          </div>
+          <span className="truncate">{toast.msg}</span>
         </div>
       )}
 
-      <div className="mb-8 flex items-start justify-between">
+      <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-teal-400 mb-1">Content</p>
-          <h2 className="text-3xl font-bold text-slate-100">Experience</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-100">Experience</h2>
           <p className="mt-1 text-slate-500 text-sm">{experiences.length} entr{experiences.length !== 1 ? "ies" : "y"} in your career history</p>
         </div>
         <button
           onClick={() => { setShowForm(!showForm); setEditingId(null); setForm(emptyForm()); }}
-          className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-slate-900 font-semibold px-4 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-teal-500/20"
+          className="flex items-center justify-center w-full sm:w-auto gap-2 bg-teal-500 hover:bg-teal-400 text-slate-900 font-semibold px-4 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-teal-500/20"
         >
           <Plus size={16} />
           {showForm && !editingId ? "Cancel" : "Add Experience"}
@@ -247,16 +249,16 @@ export default function AdminExperiencePage() {
               </div>
             </div>
           </div>
-          <div className="flex gap-3 mt-6 pt-4 border-t border-slate-800">
+          <div className="flex flex-col sm:flex-row gap-3 mt-6 pt-4 border-t border-slate-800">
             <button
               onClick={handleSave}
               disabled={saving}
-              className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 disabled:opacity-50 text-slate-900 font-semibold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-teal-500/20"
+              className="flex items-center justify-center w-full sm:w-auto gap-2 bg-teal-500 hover:bg-teal-400 disabled:opacity-50 text-slate-900 font-semibold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-teal-500/20"
             >
               <Check size={16} />
               {saving ? "Saving..." : editingId ? "Save Changes" : "Add Experience"}
             </button>
-            <button onClick={handleCancel} className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800 border border-slate-700 transition-all">
+            <button onClick={handleCancel} className="flex items-center justify-center w-full sm:w-auto gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800 border border-slate-700 transition-all">
               <X size={16} />
               Cancel
             </button>
@@ -276,10 +278,10 @@ export default function AdminExperiencePage() {
           {experiences.map((exp) => (
             <div
               key={exp.id}
-              className="flex items-start justify-between gap-4 p-5 bg-[#0d1530] border border-slate-800 hover:border-slate-600 rounded-xl transition-colors group"
+              className="flex flex-col sm:flex-row items-start justify-between gap-4 p-5 bg-[#0d1530] border border-slate-800 hover:border-slate-600 rounded-xl transition-colors group"
             >
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-3 mb-1">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
                   <span className="text-xs text-teal-400 font-semibold uppercase tracking-wider">{exp.date}</span>
                   <h3 className="font-semibold text-slate-200 group-hover:text-white transition-colors truncate">{exp.title}</h3>
                   <span className="text-slate-500 text-sm">• {exp.company}</span>
@@ -292,20 +294,22 @@ export default function AdminExperiencePage() {
                   ))}
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto pt-3 sm:pt-0 border-t border-slate-800 sm:border-0 mt-2 sm:mt-0">
                 <button
                   onClick={() => handleEdit(exp)}
-                  className="p-2 rounded-lg text-slate-500 hover:text-teal-400 hover:bg-teal-500/10 transition-all"
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-2 p-2 rounded-lg text-slate-400 hover:text-teal-400 hover:bg-teal-500/10 bg-slate-800/50 sm:bg-transparent transition-all"
                   aria-label="Edit experience"
                 >
                   <Pencil size={16} />
+                  <span className="sm:hidden text-xs font-medium">Edit</span>
                 </button>
                 <button
                   onClick={() => handleDelete(exp.id)}
-                  className="p-2 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-all"
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-2 p-2 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-500/10 bg-slate-800/50 sm:bg-transparent transition-all"
                   aria-label="Delete experience"
                 >
                   <Trash2 size={16} />
+                  <span className="sm:hidden text-xs font-medium">Delete</span>
                 </button>
               </div>
             </div>

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Upload, FileText, Check, X, ExternalLink } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 
@@ -7,7 +7,19 @@ export default function AdminResumePage() {
   const [isDragging, setIsDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
+  const [resumeName, setResumeName] = useState<string>("resume.pdf");
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    apiFetch("/resume/status")
+      .then(res => res.json())
+      .then(data => {
+        if (data.resumeOriginalName) {
+          setResumeName(data.resumeOriginalName);
+        }
+      })
+      .catch(console.error);
+  }, []);
 
   function showToast(msg: string, type: "success" | "error" = "success") {
     setToast({ msg, type });
@@ -28,6 +40,8 @@ export default function AdminResumePage() {
         body: formData,
       });
       if (res.ok) {
+        const data = await res.json();
+        if (data.name) setResumeName(data.name);
         showToast("Resume uploaded successfully!");
       } else {
         showToast("Upload failed. Please try again.", "error");
@@ -55,30 +69,32 @@ export default function AdminResumePage() {
     <div>
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium shadow-xl transition-all ${
+        <div className={`fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-[9999] flex items-center gap-3 px-4 py-3 sm:px-6 sm:py-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold shadow-2xl backdrop-blur-md transition-all duration-500 ease-out w-[calc(100%-2rem)] sm:w-auto max-w-sm sm:max-w-none ${
           toast.type === "success"
-            ? "bg-teal-500/10 border border-teal-500/30 text-teal-400"
-            : "bg-red-500/10 border border-red-500/30 text-red-400"
+            ? "bg-[#0d1530]/90 border border-teal-500/40 text-teal-300"
+            : "bg-[#0d1530]/90 border border-red-500/40 text-red-300"
         }`}>
-          {toast.type === "success" ? <Check size={16} /> : <X size={16} />}
-          {toast.msg}
+          <div className={`shrink-0 p-1.5 rounded-full ${toast.type === "success" ? "bg-teal-500/20" : "bg-red-500/20"}`}>
+            {toast.type === "success" ? <Check size={16} className="text-teal-400 sm:w-[18px] sm:h-[18px]" /> : <X size={16} className="text-red-400 sm:w-[18px] sm:h-[18px]" />}
+          </div>
+          <span className="truncate">{toast.msg}</span>
         </div>
       )}
 
       <div className="mb-8">
         <p className="text-xs font-bold uppercase tracking-widest text-teal-400 mb-1">Content</p>
-        <h2 className="text-3xl font-bold text-slate-100">Resume</h2>
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-100">Resume</h2>
         <p className="mt-1 text-slate-500 text-sm">Upload a new PDF to replace the current resume.</p>
       </div>
 
       {/* Current Resume */}
-      <div className="mb-6 flex items-center justify-between p-5 bg-[#0d1530] border border-slate-800 rounded-xl">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
+      <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 bg-[#0d1530] border border-slate-800 rounded-xl gap-4">
+        <div className="flex items-center gap-3 truncate w-full">
+          <div className="shrink-0 w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
             <FileText size={18} className="text-purple-400" />
           </div>
-          <div>
-            <p className="text-sm font-semibold text-slate-200">resume.pdf</p>
+          <div className="truncate">
+            <p className="text-sm font-semibold text-slate-200 truncate">{resumeName}</p>
             <p className="text-xs text-slate-500">Current resume file in /public</p>
           </div>
         </div>
@@ -86,10 +102,10 @@ export default function AdminResumePage() {
           href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 text-xs text-teal-400 hover:text-teal-300 font-medium transition-colors"
+          className="flex items-center justify-center w-full sm:w-auto gap-2 text-sm text-teal-400 hover:text-teal-300 font-semibold bg-teal-500/10 hover:bg-teal-500/20 px-4 py-2.5 sm:px-3 sm:py-1.5 rounded-lg sm:rounded transition-colors"
         >
-          <ExternalLink size={14} />
-          Preview
+          <ExternalLink size={16} className="sm:w-[14px] sm:h-[14px]" />
+          Preview Resume
         </a>
       </div>
 

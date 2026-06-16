@@ -1,6 +1,9 @@
 import { readConfig } from "@/lib/data";
 import HomeClient from "@/components/HomeClient";
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default function Home() {
   const config = readConfig();
   return (

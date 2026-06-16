@@ -115,13 +115,15 @@ export default function ClientDashboard({ config }: DashboardProps) {
     <>
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium shadow-xl transition-all ${
+        <div className={`fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-[9999] flex items-center gap-3 px-4 py-3 sm:px-6 sm:py-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold shadow-2xl backdrop-blur-md transition-all duration-500 ease-out w-[calc(100%-2rem)] sm:w-auto max-w-sm sm:max-w-none ${
           toast.type === "success"
-            ? "bg-teal-500/10 border border-teal-500/30 text-teal-400"
-            : "bg-red-500/10 border border-red-500/30 text-red-400"
+            ? "bg-[#0d1530]/90 border border-teal-500/40 text-teal-300"
+            : "bg-[#0d1530]/90 border border-red-500/40 text-red-300"
         }`}>
-          {toast.type === "success" ? <Check size={16} /> : <X size={16} />}
-          {toast.msg}
+          <div className={`shrink-0 p-1.5 rounded-full ${toast.type === "success" ? "bg-teal-500/20" : "bg-red-500/20"}`}>
+            {toast.type === "success" ? <Check size={16} className="text-teal-400 sm:w-[18px] sm:h-[18px]" /> : <X size={16} className="text-red-400 sm:w-[18px] sm:h-[18px]" />}
+          </div>
+          <span className="truncate">{toast.msg}</span>
         </div>
       )}
 
@@ -149,7 +151,7 @@ export default function ClientDashboard({ config }: DashboardProps) {
 
       {/* Profile Section Editor */}
       <div className="mb-12">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
            <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-widest flex items-center gap-2">
              <User size={16} className="text-blue-400" />
              Header Profile
@@ -157,7 +159,7 @@ export default function ClientDashboard({ config }: DashboardProps) {
            <button
              onClick={handleSaveProfile}
              disabled={savingProfile}
-             className="flex items-center gap-2 bg-blue-500 hover:bg-blue-400 disabled:opacity-50 text-white font-bold px-4 py-2 rounded-lg text-xs transition-all shadow-lg shadow-blue-500/20"
+             className="flex items-center justify-center w-full sm:w-auto gap-2 bg-blue-500 hover:bg-blue-400 disabled:opacity-50 text-white font-bold px-4 py-2 rounded-lg text-xs transition-all shadow-lg shadow-blue-500/20"
            >
              {savingProfile ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
              {savingProfile ? "Saving..." : "Save Changes"}
@@ -198,7 +200,7 @@ export default function ClientDashboard({ config }: DashboardProps) {
 
       {/* About Me Section Editor */}
       <div className="mb-12">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
            <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-widest flex items-center gap-2">
              <User size={16} className="text-teal-400" />
              About Me Section
@@ -206,7 +208,7 @@ export default function ClientDashboard({ config }: DashboardProps) {
            <button
              onClick={handleSaveAbout}
              disabled={savingAbout}
-             className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 disabled:opacity-50 text-slate-900 font-bold px-4 py-2 rounded-lg text-xs transition-all shadow-lg shadow-teal-500/20"
+             className="flex items-center justify-center w-full sm:w-auto gap-2 bg-teal-500 hover:bg-teal-400 disabled:opacity-50 text-slate-900 font-bold px-4 py-2 rounded-lg text-xs transition-all shadow-lg shadow-teal-500/20"
            >
              {savingAbout ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
              {savingAbout ? "Saving..." : "Save Changes"}
@@ -229,7 +231,7 @@ export default function ClientDashboard({ config }: DashboardProps) {
 
       {/* Footer Title Section Editor */}
       <div className="mb-12">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
            <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-widest flex items-center gap-2">
              <FileText size={16} className="text-purple-400" />
              Footer Brand Statement
@@ -237,7 +239,7 @@ export default function ClientDashboard({ config }: DashboardProps) {
            <button
              onClick={handleSaveFooter}
              disabled={savingFooter}
-             className="flex items-center gap-2 bg-purple-500 hover:bg-purple-400 disabled:opacity-50 text-white font-bold px-4 py-2 rounded-lg text-xs transition-all shadow-lg shadow-purple-500/20"
+             className="flex items-center justify-center w-full sm:w-auto gap-2 bg-purple-500 hover:bg-purple-400 disabled:opacity-50 text-white font-bold px-4 py-2 rounded-lg text-xs transition-all shadow-lg shadow-purple-500/20"
            >
              {savingFooter ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
              {savingFooter ? "Saving..." : "Save Changes"}
